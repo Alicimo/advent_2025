@@ -1,0 +1,32 @@
+[project]
+name = "advent-2025"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fire>=0.7.1",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.1.0",
+    "jupyter>=1.1.1",
+    "ruff>=0.14.7",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",    # flake8
+    "F",    # pyflakes
+    "I",    # isort
+    "ANN",  # flake8-annotations
+    "S"     # bandit
+]
+ignore = [
+    "E501",   # line length
+    "ANN003", # **kwargs annotation
+    "ANN204" # type hint on __init__
+]
+unfixable = ["F401"]
+

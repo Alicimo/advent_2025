@@ -4,6 +4,7 @@ from functools import reduce
 class validator:
     def __init__(self) -> None:
         self.total = 0
+        self._factor_cache: dict[int, set[int]] = {}
 
     def validate(self, start: int, stop: int) -> None:
         for number in range(start, stop + 1):
@@ -12,11 +13,17 @@ class validator:
                 self.total += number
 
     @staticmethod
-    def _chunks(word: str, n: int) -> set[str]:
-        return {word[i : (i + n)] for i in range(0, len(word), n)}
+    def _has_repeating_pattern(word: str, chunk_size: int) -> bool:
+        first_chunk = word[:chunk_size]
+        for i in range(chunk_size, len(word), chunk_size):
+            if word[i : i + chunk_size] != first_chunk:
+                return False
+        return True
 
-    @staticmethod
-    def _factors(n) -> set[int]:
+    def _factors(self, n: int) -> set[int]:
+        if n in self._factor_cache:
+            return self._factor_cache[n]
+
         factors = set(
             reduce(
                 list.__add__,
@@ -24,17 +31,19 @@ class validator:
             )
         )
         factors.discard(n)
-        return factors if factors else {}
+        result = factors if factors else set()
+        self._factor_cache[n] = result
+        return result
 
     def _is_valid(self, entry: int) -> bool:
         entry_str = str(entry)
         for n in self._factors(len(entry_str)):
-            if len(self._chunks(entry_str, n)) == 1:
+            if self._has_repeating_pattern(entry_str, n):
                 return False
         return True
 
 
-def compute(instructions: list[tuple[int, int]]) -> None:
+def compute(instructions: list[list[int]]) -> None:
     val = validator()
     for start, stop in instructions:
         print(f"Validating range {start}-{stop}")

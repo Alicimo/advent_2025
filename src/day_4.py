@@ -14,12 +14,12 @@ class Solver:
             counts = convolve2d(
                 self.grid, [[1, 1, 1], [1, 0, 1], [1, 1, 1]], mode="same"
             )
-            accesible = (counts < 4).astype(int)
-            removeable = accesible * self.grid
-            if removeable.sum() == 0:
+            accessible = (counts < 4).astype(int)
+            removable = accessible * self.grid
+            if removable.sum() == 0:
                 break
-            self.total += removeable.sum()
-            self.grid -= removeable
+            self.total += removable.sum()
+            self.grid -= removable
 
 
 def test_instructions() -> str:
